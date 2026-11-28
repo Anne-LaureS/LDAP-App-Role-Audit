@@ -1,0 +1,16 @@
+{
+  "Comment": "Convention de nommage des rôles : <Préfixe>-<Fonction>. Le préfixe est le nom de l'application, ou son code court déclaré dans PrefixDictionary (dictionnaire de correspondance). La fonction appartient à la liste AllowedFunctions.",
+  "PrefixDictionary": {
+    "KYC-LCBFT": "KYC",
+    "Paiements-SEPA": "Paiements",
+    "Tresorerie-Marches": "Tresorerie"
+  },
+  "AllowedFunctions": [
+    "Admin", "Approbateur", "Validateur", "Decisionnaire",
+    "Initiateur", "Operateur", "Analyste", "Manager", "Owner",
+    "FrontOffice", "BackOffice",
+    "Consultation", "Lecture", "Consultant", "Standard", "Utilisateur", "Support"
+  ],
+  "LegacyMarkers": ["Legacy"],
+  "TestMarkers": ["Test"]
+}
