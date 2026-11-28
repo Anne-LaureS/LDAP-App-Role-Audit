@@ -88,7 +88,7 @@ Write-Host ""
 Write-Host "=== Rattachement proposé -> $OutputCsv ===" -ForegroundColor Green
 $order = @{}; $i = 0; foreach ($fam in $families) { $order[$fam.Family] = $i++ }
 $mapping | Group-Object Family | Sort-Object { if ($order.ContainsKey($_.Name)) { $order[$_.Name] } else { 99 } } |
-    ForEach-Object { Write-Host ("  {0,-26} {1,3} rôle(s)" -f $_.Name, $_.Count) }
+    ForEach-Object { Write-Host ("  {0,-38} {1,3} rôle(s)" -f $_.Name, $_.Count) }
 $unclassified = @($mapping | Where-Object Family -eq 'Non classé')
 if ($unclassified) {
     Write-Host "Non classés, à qualifier par le propriétaire : $(($unclassified | ForEach-Object { "$($_.Application)/$($_.Role)" }) -join ', ')" -ForegroundColor Yellow

@@ -3,14 +3,38 @@
   "PrefixDictionary": {
     "KYC-LCBFT": "KYC",
     "Paiements-SEPA": "Paiements",
-    "Tresorerie-Marches": "Tresorerie"
+    "Tresorerie-Marches": "Tresorerie",
+    "IAM-Portail": "IAM"
   },
   "AllowedFunctions": [
-    "Admin", "Approbateur", "Validateur", "Decisionnaire",
-    "Initiateur", "Operateur", "Analyste", "Manager", "Owner",
-    "FrontOffice", "BackOffice",
-    "Consultation", "Lecture", "Consultant", "Standard", "Utilisateur", "Support"
+    "Admin",
+    "Approbateur",
+    "Validateur",
+    "Decisionnaire",
+    "Initiateur",
+    "Operateur",
+    "Analyste",
+    "Manager",
+    "Owner",
+    "FrontOffice",
+    "BackOffice",
+    "Consultation",
+    "Lecture",
+    "Consultant",
+    "Standard",
+    "Utilisateur",
+    "Support",
+    "Provisioning",
+    "CreationComptes",
+    "ApprobateurAcces",
+    "ModificationTiers",
+    "Deploiement",
+    "ApprobateurChangement"
   ],
-  "LegacyMarkers": ["Legacy"],
-  "TestMarkers": ["Test"]
+  "LegacyMarkers": [
+    "Legacy"
+  ],
+  "TestMarkers": [
+    "Test"
+  ]
 }
