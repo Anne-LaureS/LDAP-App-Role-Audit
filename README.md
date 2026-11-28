@@ -196,6 +196,68 @@ dormants, orphelins et leavers encore actifs dans
 convient qu'à des seuils de plusieurs dizaines de jours (30, 60, 90). Il est vide pour un compte qui ne
 s'est jamais connecté.
 
+## 🗂️ Qualité du catalogue de rôles
+
+L'audit dit qui détient quel rôle ; il ne dit pas **ce que représente** chaque rôle ni si son nom est
+lisible par celui qui le recertifie. Deux scripts travaillent sur le CSV d'audit, sans accès à
+l'annuaire (Windows PowerShell 5.1 ou PowerShell 7, sous Windows, Linux ou macOS).
+
+### Familles de rôles : `Get-RoleFamilyMapping.ps1`
+
+Chaque rôle est rattaché à **une famille** RBAC et à un niveau de privilège, d'après les mots-clés de son
+nom et de sa description ([`role-families.json`](role-families.json)). Le rattachement est une
+proposition, à confirmer par le propriétaire de l'application ; un rôle sans famille est « Non classé »
+et remonté pour qualification.
+
+```powershell
+.\Get-RoleFamilyMapping.ps1 -AuditCsv .\LDAP_Applications_Roles_Audit.csv
+```
+
+Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 61 rôles sont classés :
+
+| Famille | Niveau de privilège | Rôles | Exemples |
+|---|---|---|---|
+| Administration | Élevé | 20 | `CoreBanking-Admin`, `Security-Admin` |
+| Exécution financière | Critique | 3 | `Paiements-Initiateur` (ordres de virement), `Tresorerie-FrontOffice`, `Tresorerie-BackOffice` |
+| Approbation / validation | Élevé | 5 | `Paiements-Validateur`, `Credit-Decisionnaire`, `KYC-Validateur` |
+| Création / saisie | Standard | 6 | `Credit-Analyste` (instruction), `CoreBanking-Operateur`, `Achats-Manager` (engagement) |
+| Contrôle / surveillance | Standard | 2 | `SecOps-Analyste` (alertes), `Risques-Analyste` (limites) |
+| Pilotage métier | Standard | 2 | `CRM-Manager`, `Marketing-Owner` |
+| Consultation | Faible | 11 | `CoreBanking-Consultation`, `CRM-Lecture` |
+| Usage courant | Faible | 11 | `ERP-Utilisateur`, `Dev-Standard` |
+| Test / technique | À qualifier | 1 | `PAM-Privileged-Test` |
+
+Ces familles sont celles qu'utilisent les archétypes SoD
+d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification) : une règle
+SoD oppose deux familles (par exemple Exécution financière et Approbation) au sein d'une application.
+
+### Convention de nommage : `Test-RoleNamingConvention.ps1`
+
+Un rôle doit s'appeler `<Préfixe application>-<Fonction>`. Le préfixe est le nom de l'application ou
+son code court déclaré dans le **dictionnaire de correspondance** ([`naming-convention.json`](naming-convention.json),
+par exemple `KYC` pour `KYC-LCBFT`) ; la fonction appartient à une liste fermée (`Admin`, `Validateur`,
+`Consultation`…). Le script signale aussi les rôles historiques (`Legacy`), les rôles de test et les
+descriptions manquantes, propose un nom conforme et calcule le **taux de conformité**.
+
+```powershell
+.\Test-RoleNamingConvention.ps1 -AuditCsv .\LDAP_Applications_Roles_Audit.csv
+```
+
+Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **53 rôles conformes sur
+61 (86,9 %)**.
+
+| Rôle | Écart | Suggestion |
+|---|---|---|
+| `Dev-Admin`, `Dev-Standard` | préfixe `Dev` au lieu de `DevOps` | `DevOps-Admin`, `DevOps-Standard` |
+| `IT-Admin`, `IT-Standard` | préfixe `IT` au lieu de `ITSM` | `ITSM-Admin`, `ITSM-Standard` |
+| `Security-Admin` | préfixe `Security` au lieu de `SecOps` | `SecOps-Admin` |
+| `Credit-Legacy-Admin`, `Monetique-Legacy-Operateur` | rôles historiques | fusionner dans `Credit-Admin`, `Monetique-Operateur` (existent déjà) |
+| `PAM-Privileged-Test` | rôle de test rangé sous `Juridique`, sans description | à supprimer |
+
+Les deux rôles historiques et le rôle de test sont aussi ceux que la détection des rôles alibis
+d'IAM-Access-Recertification signale comme vides ou quasi-vides : un nom non conforme est souvent le
+premier indice d'un rôle à nettoyer.
+
 ## 🌐 Démo rapide sur un LDAP public
 
 Pas d'AD/LDAP sous la main ? Le script fonctionne aussi contre le serveur de démo public

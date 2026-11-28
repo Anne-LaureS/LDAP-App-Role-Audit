@@ -1,0 +1,59 @@
+{
+  "Comment": "Familles de rôles RBAC. Un rôle est rattaché à la PREMIÈRE famille dont un mot-clé apparaît dans son nom ou sa description (minuscules, sans accents) : l'ordre des familles compte. Un rôle sans famille est « Non classé » et doit être qualifié par le propriétaire de l'application.",
+  "Families": [
+    {
+      "Family": "Test / technique",
+      "PrivilegeLevel": "À qualifier",
+      "Keywords": ["test", "privileged"],
+      "Control": "Ne doit pas exister en production ; à supprimer ou à documenter."
+    },
+    {
+      "Family": "Administration",
+      "PrivilegeLevel": "Élevé",
+      "Keywords": ["admin", "administrateur", "parametrage"],
+      "Control": "Revue renforcée et traçabilité des actions ; recertification semestrielle."
+    },
+    {
+      "Family": "Exécution financière",
+      "PrivilegeLevel": "Critique",
+      "Keywords": ["virement", "reglement", "front office", "back office", "negociation"],
+      "Control": "Jamais cumulée avec une approbation ou une autre étape du même flux ; aucune dérogation."
+    },
+    {
+      "Family": "Approbation / validation",
+      "PrivilegeLevel": "Élevé",
+      "Keywords": ["validateur", "approbateur", "decisionnaire", "validation", "approbation"],
+      "Control": "Ne doit jamais être cumulée avec la création ou l'exécution qu'elle contrôle."
+    },
+    {
+      "Family": "Création / saisie",
+      "PrivilegeLevel": "Standard",
+      "Keywords": ["initiateur", "operateur", "saisie", "instruction", "engagement", "creation"],
+      "Control": "Séparée de l'approbation et de l'exécution du même flux."
+    },
+    {
+      "Family": "Contrôle / surveillance",
+      "PrivilegeLevel": "Standard",
+      "Keywords": ["alerte", "limites", "audit", "controle", "conformite"],
+      "Control": "Indépendante de l'administration du périmètre contrôlé."
+    },
+    {
+      "Family": "Pilotage métier",
+      "PrivilegeLevel": "Standard",
+      "Keywords": ["manager", "owner", "pilotage", "responsable"],
+      "Control": "Revue par le propriétaire de l'application."
+    },
+    {
+      "Family": "Consultation",
+      "PrivilegeLevel": "Faible",
+      "Keywords": ["consultation", "lecture", "consultant"],
+      "Control": "Aucune règle SoD en lecture seule ; recertification à la fréquence de l'application."
+    },
+    {
+      "Family": "Usage courant",
+      "PrivilegeLevel": "Faible",
+      "Keywords": ["standard", "utilisateur", "support", "developpeur"],
+      "Control": "Recertification à la fréquence de l'application."
+    }
+  ]
+}
