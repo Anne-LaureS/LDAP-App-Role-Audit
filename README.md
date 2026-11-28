@@ -57,7 +57,7 @@ Scénario principal de test de ce script — un vrai contrôleur de domaine (VM 
 `DC1`, domaine `society.local`, réseau isolé host-only/NAT, pas d'exposition externe), Le lab
 initial comptait 8 applications et 21 utilisateurs de test, avec des comptes cumulant plusieurs
 rôles/applications pour vérifier la détection des recoupements d'accès — le genre de
-sur-privilège qu'un audit IAM doit faire remonter. Il a ensuite été **enrichi** (20 applications,
+sur-privilège qu'un audit IAM doit faire remonter. Il a ensuite été **enrichi** (21 applications,
 plus de 90 personnes, comptes admin/service/dormants, groupes imbriqués) : voir
 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle).
 
@@ -97,15 +97,15 @@ Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 | Popup | Champ | Valeur |
 |---|---|---|
 | 1 — Login | Identifiant | `SOCIETY\Administrateur` |
-| 2 — Applications | (une par ligne) | `CRM`, `ERP`, `SIRH`, `Comptabilite`, `RH`, `Juridique`, `Marketing`, `Support-N3` (lab initial), puis `CoreBanking`, `Credit`, `KYC-LCBFT`, `Paiements-SEPA`, `Tresorerie-Marches`, `Risques`, `Monetique`, `Achats`, `ITSM`, `SecOps`, `DevOps`, `Helpdesk` (lab enrichi) |
+| 2 — Applications | (une par ligne) | `CRM`, `ERP`, `SIRH`, `Comptabilite`, `RH`, `Juridique`, `Marketing`, `Support-N3` (lab initial), puis `CoreBanking`, `Credit`, `KYC-LCBFT`, `Paiements-SEPA`, `Tresorerie-Marches`, `Risques`, `Monetique`, `Achats`, `ITSM`, `SecOps`, `DevOps`, `Helpdesk` (lab enrichi), puis `IAM-Portail` (archétypes SoD) |
 
 ### Résultats réels
 
-Les 20 applications du lab sont modélisées en OU avec groupes-rôles (la commande
+Les 21 applications du lab sont modélisées en OU avec groupes-rôles (la commande
 `-AppObjectClass "group"` ci-dessus reste utile pour un AD où une application n'a pas de
 sous-rôles, mais ce n'est plus le cas dans ce lab).
 
-Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 81 lignes (20 applications),
+Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 88 lignes (21 applications),
 même commande que `Test-Lab.ps1` ci-dessus avec `-OutputCsv "Audit_Applications_OU.csv"`.
 
 ### Accès indirects : `-ResolveNested`
@@ -160,8 +160,8 @@ paramètre peut aussi être fourni seul pour ne supprimer que la popup correspon
 .\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -Credential (Get-Credential) -AppIds "CRM","Credit" -OutputCsv "Audit_exemple.csv"
 ```
 
-[`Invoke-LabAudit.ps1`](Invoke-LabAudit.ps1) enchaîne ainsi les 4 audits du lab (20 applications en
-membres directs, 20 applications avec `-ResolveNested`, puis les audits ciblés CRM et Comptabilite)
+[`Invoke-LabAudit.ps1`](Invoke-LabAudit.ps1) enchaîne ainsi les 4 audits du lab (21 applications en
+membres directs, 21 applications avec `-ResolveNested`, puis les audits ciblés CRM et Comptabilite)
 en ne demandant les identifiants **qu'une seule fois** :
 
 ```powershell
@@ -213,16 +213,20 @@ et remonté pour qualification.
 .\Get-RoleFamilyMapping.ps1 -AuditCsv .\LDAP_Applications_Roles_Audit.csv
 ```
 
-Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 61 rôles sont classés :
+Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 67 rôles sont classés :
 
-![Rattachement des 61 rôles du lab à une famille](screenshots/familles-de-roles.png)
+![Rattachement des rôles du lab à une famille](screenshots/familles-de-roles.png)
 
 
 | Famille | Niveau de privilège | Rôles | Exemples |
 |---|---|---|---|
 | Administration | Élevé | 20 | `CoreBanking-Admin`, `Security-Admin` |
 | Exécution financière | Critique | 3 | `Paiements-Initiateur` (ordres de virement), `Tresorerie-FrontOffice`, `Tresorerie-BackOffice` |
-| Approbation / validation | Élevé | 5 | `Paiements-Validateur`, `Credit-Decisionnaire`, `KYC-Validateur` |
+| Approbation / validation | Élevé | 7 | `Paiements-Validateur`, `Credit-Decisionnaire`, `IAM-ApprobateurAcces`, `ITSM-ApprobateurChangement` |
+| Attribution des accès | Élevé | 1 | `IAM-Provisioning` |
+| Création de comptes | Élevé | 1 | `IAM-CreationComptes` |
+| Modification de données de référence | Élevé | 1 | `ERP-ModificationTiers` (coordonnées bancaires des fournisseurs) |
+| Déploiement / mise en production | Élevé | 1 | `ITSM-Deploiement` |
 | Création / saisie | Standard | 6 | `Credit-Analyste` (instruction), `CoreBanking-Operateur`, `Achats-Manager` (engagement) |
 | Contrôle / surveillance | Standard | 2 | `SecOps-Analyste` (alertes), `Risques-Analyste` (limites) |
 | Pilotage métier | Standard | 2 | `CRM-Manager`, `Marketing-Owner` |
@@ -233,6 +237,10 @@ Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 61 rôles
 Ces familles sont celles qu'utilisent les archétypes SoD
 d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification) : une règle
 SoD oppose deux familles (par exemple Exécution financière et Approbation) au sein d'une application.
+Les quatre familles Attribution des accès, Création de comptes, Modification de données de référence et
+Déploiement ont été ajoutées avec l'application `IAM-Portail` et deux rôles `ERP` et `ITSM`, pour que
+chaque archétype SoD ait un exemple réel dans le lab (création décrite dans
+[IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)).
 
 ### Convention de nommage : `Test-RoleNamingConvention.ps1`
 
@@ -246,8 +254,9 @@ descriptions manquantes, propose un nom conforme et calcule le **taux de conform
 .\Test-RoleNamingConvention.ps1 -AuditCsv .\LDAP_Applications_Roles_Audit.csv
 ```
 
-Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **53 rôles conformes sur
-61 (86,9 %)**.
+Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **59 rôles conformes sur
+67 (88,1 %)**. Les 6 rôles ajoutés pour les archétypes SoD respectent la convention (préfixe `IAM` déclaré
+pour `IAM-Portail`) ; les 8 écarts sont les mêmes qu'avant.
 
 ![Contrôle de la convention de nommage : écarts et noms suggérés](screenshots/convention-nommage.png)
 

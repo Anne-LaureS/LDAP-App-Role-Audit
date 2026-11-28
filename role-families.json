@@ -26,6 +26,30 @@
       "Control": "Ne doit jamais être cumulée avec la création ou l'exécution qu'elle contrôle."
     },
     {
+      "Family": "Attribution des accès",
+      "PrivilegeLevel": "Élevé",
+      "Keywords": ["provisioning", "attribution des acces", "octroi"],
+      "Control": "Ne doit jamais approuver les demandes d'accès qu'elle exécute (auto-élévation de privilèges)."
+    },
+    {
+      "Family": "Création de comptes",
+      "PrivilegeLevel": "Élevé",
+      "Keywords": ["creation comptes", "creation des comptes", "creation de comptes"],
+      "Control": "Ne doit jamais approuver les accès des comptes qu'elle crée."
+    },
+    {
+      "Family": "Modification de données de référence",
+      "PrivilegeLevel": "Élevé",
+      "Keywords": ["modification tiers", "modification des tiers", "coordonnees bancaires"],
+      "Control": "Ne doit jamais valider les opérations qui s'appuient sur les données qu'elle modifie."
+    },
+    {
+      "Family": "Déploiement / mise en production",
+      "PrivilegeLevel": "Élevé",
+      "Keywords": ["deploiement", "mise en production"],
+      "Control": "Ne doit jamais approuver les changements qu'elle déploie."
+    },
+    {
       "Family": "Création / saisie",
       "PrivilegeLevel": "Standard",
       "Keywords": ["initiateur", "operateur", "saisie", "instruction", "engagement", "creation"],

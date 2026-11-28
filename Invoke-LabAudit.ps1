@@ -1,14 +1,14 @@
 ﻿<#
 .SYNOPSIS
-    Rejoue les audits du lab AD sans aucune popup : les 20 applications (membres directs), les 20
+    Rejoue les audits du lab AD sans aucune popup : les 21 applications (membres directs), les 21
     applications avec résolution des groupes imbriqués, puis les 2 audits ciblés du README.
 
 .DESCRIPTION
     Enchaîne Get-LdapAppRoleAudit.ps1 en mode non interactif (-Credential et -AppIds) : les
     identifiants ne sont demandés qu'une seule fois pour les 4 audits. Produit :
 
-      Audit_Applications_OU.csv                  20 applications, membres directs
-      Audit_Applications_OU_ResolveNested.csv    20 applications, personnes (accès directs et
+      Audit_Applications_OU.csv                  21 applications, membres directs
+      Audit_Applications_OU_ResolveNested.csv    21 applications, personnes (accès directs et
                                                  indirects) : c'est celui qu'utilise
                                                  IAM-Access-Recertification
       Audit_CRM.csv, Audit_Comptabilite.csv      audits ciblés sur une application
@@ -24,7 +24,7 @@
     Contrôleur de domaine. DC1.society.local par défaut.
 
 .PARAMETER AppIds
-    Applications à auditer pour les 2 audits complets (les 20 du lab par défaut).
+    Applications à auditer pour les 2 audits complets (les 21 du lab par défaut).
 
 .EXAMPLE
     .\Invoke-LabAudit.ps1
@@ -39,7 +39,7 @@ param(
     [string[]]$AppIds = @(
         "CRM", "ERP", "SIRH", "Comptabilite", "RH", "Juridique", "Marketing", "Support-N3",
         "CoreBanking", "Credit", "KYC-LCBFT", "Paiements-SEPA", "Tresorerie-Marches", "Risques",
-        "Monetique", "Achats", "ITSM", "SecOps", "DevOps", "Helpdesk"
+        "Monetique", "Achats", "ITSM", "SecOps", "DevOps", "Helpdesk", "IAM-Portail"
     )
 )
 
@@ -65,8 +65,8 @@ $common = @{
 }
 
 $runs = @(
-    @{ Label = "20 applications (membres directs)"; Params = @{ AppIds = $AppIds; OutputCsv = (Join-Path $PSScriptRoot "Audit_Applications_OU.csv") } }
-    @{ Label = "20 applications (-ResolveNested)"; Params = @{ AppIds = $AppIds; ResolveNested = $true; OutputCsv = (Join-Path $PSScriptRoot "Audit_Applications_OU_ResolveNested.csv") } }
+    @{ Label = "21 applications (membres directs)"; Params = @{ AppIds = $AppIds; OutputCsv = (Join-Path $PSScriptRoot "Audit_Applications_OU.csv") } }
+    @{ Label = "21 applications (-ResolveNested)"; Params = @{ AppIds = $AppIds; ResolveNested = $true; OutputCsv = (Join-Path $PSScriptRoot "Audit_Applications_OU_ResolveNested.csv") } }
     @{ Label = "CRM (audit ciblé)"; Params = @{ AppIds = @("CRM"); OutputCsv = (Join-Path $PSScriptRoot "Audit_CRM.csv") } }
     @{ Label = "Comptabilite (audit ciblé)"; Params = @{ AppIds = @("Comptabilite"); OutputCsv = (Join-Path $PSScriptRoot "Audit_Comptabilite.csv") } }
 )
