@@ -215,6 +215,9 @@ et remonté pour qualification.
 
 Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 61 rôles sont classés :
 
+![Rattachement des 61 rôles du lab à une famille](screenshots/familles-de-roles.png)
+
+
 | Famille | Niveau de privilège | Rôles | Exemples |
 |---|---|---|---|
 | Administration | Élevé | 20 | `CoreBanking-Admin`, `Security-Admin` |
@@ -245,6 +248,8 @@ descriptions manquantes, propose un nom conforme et calcule le **taux de conform
 
 Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **53 rôles conformes sur
 61 (86,9 %)**.
+
+![Contrôle de la convention de nommage : écarts et noms suggérés](screenshots/convention-nommage.png)
 
 | Rôle | Écart | Suggestion |
 |---|---|---|
