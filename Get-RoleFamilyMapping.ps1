@@ -44,6 +44,22 @@ foreach ($f in $AuditCsv, $FamiliesJson) {
 
 $csvEncoding = if ($PSVersionTable.PSVersion.Major -ge 6) { 'utf8BOM' } else { 'UTF8' }
 
+function Get-OrdinalSorted {
+    # Tri ordinal sans casse, identique sous Windows PowerShell 5.1 et PowerShell 7 : Sort-Object
+    # compare les chaînes selon la culture, et les deux versions ne classent pas pareil « IT-Standard » et
+    # « ITSM-… » (NLS contre ICU). Le fichier produit doit être le même partout.
+    # $Keys est lu dans le comparateur (bloc de script), ce que l'analyse statique ne voit pas.
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'Keys')]
+    param([object[]]$Rows, [string[]]$Keys)
+    $list = [System.Collections.Generic.List[object]]::new()
+    foreach ($r in $Rows) { $list.Add($r) }
+    $list.Sort([Comparison[object]] {
+        param($x, $y)
+        foreach ($k in $Keys) { $c = [string]::Compare("$($x.$k)", "$($y.$k)", [StringComparison]::OrdinalIgnoreCase); if ($c -ne 0) { return $c } }
+        0
+    })
+    , $list.ToArray()
+}
 function ConvertTo-MatchText([string]$Text) {
     # « Rôle Back-office Trésorerie » -> « role back office tresorerie » : minuscules, sans
     # accents, CamelCase et tirets séparés.
@@ -82,7 +98,7 @@ $mapping = foreach ($row in $roles) {
     }
 }
 
-$mapping | Sort-Object Application, Role | Export-Csv $OutputCsv -NoTypeInformation -Encoding $csvEncoding
+(Get-OrdinalSorted $mapping Application, Role) | Export-Csv $OutputCsv -NoTypeInformation -Encoding $csvEncoding
 
 Write-Host ""
 Write-Host "=== Rattachement proposé -> $OutputCsv ===" -ForegroundColor Green

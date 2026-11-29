@@ -50,6 +50,22 @@ foreach ($f in $AuditCsv, $ConventionJson) {
 
 $csvEncoding = if ($PSVersionTable.PSVersion.Major -ge 6) { 'utf8BOM' } else { 'UTF8' }
 
+function Get-OrdinalSorted {
+    # Tri ordinal sans casse, identique sous Windows PowerShell 5.1 et PowerShell 7 : Sort-Object
+    # compare les chaînes selon la culture, et les deux versions ne classent pas pareil « IT-Standard » et
+    # « ITSM-… » (NLS contre ICU). Le fichier produit doit être le même partout.
+    # $Keys est lu dans le comparateur (bloc de script), ce que l'analyse statique ne voit pas.
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'Keys')]
+    param([object[]]$Rows, [string[]]$Keys)
+    $list = [System.Collections.Generic.List[object]]::new()
+    foreach ($r in $Rows) { $list.Add($r) }
+    $list.Sort([Comparison[object]] {
+        param($x, $y)
+        foreach ($k in $Keys) { $c = [string]::Compare("$($x.$k)", "$($y.$k)", [StringComparison]::OrdinalIgnoreCase); if ($c -ne 0) { return $c } }
+        0
+    })
+    , $list.ToArray()
+}
 $conv = Get-Content $ConventionJson -Raw -Encoding UTF8 | ConvertFrom-Json
 $prefixOf = @{}
 foreach ($p in $conv.PrefixDictionary.PSObject.Properties) { $prefixOf[$p.Name] = $p.Value }
@@ -100,7 +116,7 @@ $report = foreach ($row in $roles) {
     }
 }
 
-$report | Sort-Object Compliant, Application, Role | Export-Csv $OutputCsv -NoTypeInformation -Encoding $csvEncoding
+(Get-OrdinalSorted $report Compliant, Application, Role) | Export-Csv $OutputCsv -NoTypeInformation -Encoding $csvEncoding
 
 $ok = @($report | Where-Object Compliant -eq 'Oui').Count
 $rate = if ($report.Count) { [math]::Round(100 * $ok / $report.Count, 1) } else { 0 }
