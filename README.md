@@ -24,6 +24,40 @@ création, mise à jour et désactivation (Joiner/Mover/Leaver) sont traitées c
 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle) — le counterpart "provisioning"
 de cet outil d'audit.
 
+## 🗺️ En un coup d'œil
+
+Le risque traité (en rouge), ce que fait le dépôt, ce qu'il apporte. Une couleur par dépôt, la même dans tout le portfolio.
+
+```mermaid
+%%{init: {"theme":"base","flowchart":{"wrappingWidth":300,"nodeSpacing":30,"rankSpacing":45},"themeVariables":{"fontSize":"17px","lineColor":"#8c959f","primaryTextColor":"#1f2328","edgeLabelBackground":"#ffffff"}}}%%
+flowchart TB
+  R["❓ Personne ne sait avec certitude<br/>qui a accès à quoi"]:::risk
+  AD[("Active Directory<br/>un groupe = un rôle applicatif")]:::ad
+  A["🔍 Audit en lecture seule<br/>LDAPS, applications choisies"]:::aud
+  E["Export<br/>Application / Rôle / Membres"]:::aud
+  Q["Qualité du catalogue de rôles<br/>familles, convention de nommage"]:::aud
+  REC["🔁 IAM-Access-Recertification<br/>SoD, revues"]:::rec
+  GOV["🧭 IAM-Governance-Roadmap<br/>taux de nommage conforme"]:::gov
+  V["✅ Une donnée source fiable :<br/>chaque revue et chaque indicateur<br/>part de l'annuaire réel"]:::value
+  R --> A
+  AD --> A
+  A --> E --> REC
+  A --> Q --> GOV
+  REC --> V
+  GOV --> V
+  classDef risk fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+  classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
+  classDef ad fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#1f2328
+  classDef aud fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#1f2328
+  classDef rec fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#1f2328
+  classDef jml fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#1f2328
+  classDef pam fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#1f2328
+  classDef okta fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1f2328
+  classDef bind fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#1f2328
+  classDef k8s fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#1f2328
+  classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
+```
+
 ## ⚙️ Ce que ça fait
 
 1. **Popup 1** : identifiant (DN) + mot de passe → authentification LDAP (LDAPS par défaut)
