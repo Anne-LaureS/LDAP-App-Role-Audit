@@ -2,6 +2,7 @@
 
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 ![LDAP](https://img.shields.io/badge/LDAP-IAM%20Audit-0d1117?style=for-the-badge)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Anne-LaureS/LDAP-App-Role-Audit/tests.yml?branch=main&style=for-the-badge&label=Tests%205.1%20%C2%B7%207&logo=githubactions&logoColor=white)](https://github.com/Anne-LaureS/LDAP-App-Role-Audit/actions/workflows/tests.yml)
 [![Licence MIT](https://img.shields.io/badge/Licence-MIT-0d1117?style=for-the-badge)](LICENSE)
 
 Script PowerShell interrogeant un annuaire LDAP pour produire un export CSV
@@ -354,6 +355,24 @@ Export obtenu : [`LDAP-App-Role-Audit-ForumSys.csv`](LDAP-App-Role-Audit-ForumSy
   (voir `Get-MemberNames` dans le script).
 
 ---
+
+## ✅ Tests
+
+Chaque push et chaque pull request lancent les tests ([`tests/`](tests/), Pester) sous **Windows PowerShell 5.1
+et sous PowerShell 7** :
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| [`Rules.Tests.ps1`](tests/Rules.Tests.ps1) | Sur un jeu fictif : rattachement aux familles (mot-clé en début de mot, rôle de test prioritaire, CamelCase découpé, accents ignorés) ; convention de nommage (code court admis, mauvais préfixe avec nom attendu, rôle historique à fusionner, rôle de test, fonction hors liste, description absente, ordre du rapport) |
+| [`Regression.Tests.ps1`](tests/Regression.Tests.ps1) | `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` rejoués à l'identique, octet pour octet, depuis l'audit publié du lab |
+| [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) de tous les scripts, zéro avertissement ; UTF-8 avec BOM |
+
+Les tests ont trouvé un écart entre les deux versions : Windows PowerShell 5.1 et PowerShell 7 ne trient pas
+« IT-Standard » et « ITSM-… » dans le même ordre (comparaison selon la culture, NLS contre ICU). Les rapports sont
+maintenant triés de façon ordinale, sans casse : le même fichier sous les deux versions.
+
+La connexion à l'annuaire et les fenêtres de saisie ne sont pas testées en CI : elles ont été validées contre
+le lab Active Directory (section Validation).
 
 ## 📜 Licence
 
