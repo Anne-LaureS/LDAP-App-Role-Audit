@@ -134,7 +134,7 @@ Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 | 1 — Login | Identifiant | `SOCIETY\Administrateur` |
 | 2 — Applications | (une par ligne) | `CRM`, `ERP`, `SIRH`, `Comptabilite`, `RH`, `Juridique`, `Marketing`, `Support-N3` (lab initial), puis `CoreBanking`, `Credit`, `KYC-LCBFT`, `Paiements-SEPA`, `Tresorerie-Marches`, `Risques`, `Monetique`, `Achats`, `ITSM`, `SecOps`, `DevOps`, `Helpdesk` (lab enrichi), puis `IAM-Portail` (archétypes SoD) |
 
-### Résultats réels
+### 📊 Résultats réels
 
 Les 21 applications du lab sont modélisées en OU avec groupes-rôles (la commande
 `-AppObjectClass "group"` ci-dessus reste utile pour un AD où une application n'a pas de
@@ -143,7 +143,7 @@ sous-rôles, mais ce n'est plus le cas dans ce lab).
 Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 88 lignes (21 applications),
 même commande que `Test-Lab.ps1` ci-dessus avec `-OutputCsv "Audit_Applications_OU.csv"`.
 
-### Accès indirects : `-ResolveNested`
+### 🔗 Accès indirects : `-ResolveNested`
 
 Dans un annuaire d'entreprise, un accès passe souvent par un groupe imbriqué : la personne est dans
 un profil (`G-ROLE-CREDIT-ADMIN`), et le profil est membre du rôle (`Credit-Admin`). Par défaut, le
@@ -185,7 +185,7 @@ Popup applications : `Comptabilite` → [`Audit_Comptabilite.csv`](Audit_Comptab
 cumule Comptabilite-Admin et ERP-Utilisateur, `hlemoine` cumule Comptabilite-Standard et
 ERP-Admin — exactement le type de recoupement qu'un audit d'accès applicatif doit détecter.
 
-### Mode non interactif : `-Credential` et `-AppIds`
+### 🤖 Mode non interactif : `-Credential` et `-AppIds`
 
 Les deux popups ne sont pas adaptées à un audit répété ou planifié. Avec `-Credential` (identifiants
 du bind) et `-AppIds` (liste des applications), le script n'affiche plus aucune fenêtre ; chaque
@@ -205,7 +205,7 @@ en ne demandant les identifiants **qu'une seule fois** :
 
 ![Invoke-LabAudit.ps1 : les 4 audits enchaînés, identifiants saisis une seule fois](screenshots/invoke-lab-audit.png)
 
-### Inventaire des comptes : `Get-LdapAccountInventory.ps1`
+### 📇 Inventaire des comptes : `Get-LdapAccountInventory.ps1`
 
 L'audit des rôles répond à « qui a accès à quoi ». Il ne dit rien sur les comptes eux-mêmes : un
 compte inactif depuis des mois, sans propriétaire ou désactivé peut pourtant garder ses accès.
@@ -237,7 +237,7 @@ L'audit dit qui détient quel rôle ; il ne dit pas **ce que représente** chaqu
 lisible par celui qui le recertifie. Deux scripts travaillent sur le CSV d'audit, sans accès à
 l'annuaire (Windows PowerShell 5.1 ou PowerShell 7, sous Windows, Linux ou macOS).
 
-### Familles de rôles : `Get-RoleFamilyMapping.ps1`
+### 🧬 Familles de rôles : `Get-RoleFamilyMapping.ps1`
 
 Chaque rôle est rattaché à **une famille** RBAC et à un niveau de privilège, d'après les mots-clés de son
 nom et de sa description ([`role-families.json`](role-families.json)). Le rattachement est une
@@ -277,7 +277,7 @@ Déploiement ont été ajoutées avec l'application `IAM-Portail` et deux rôles
 chaque archétype SoD ait un exemple réel dans le lab (création décrite dans
 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle)).
 
-### Convention de nommage : `Test-RoleNamingConvention.ps1`
+### 🔤 Convention de nommage : `Test-RoleNamingConvention.ps1`
 
 Un rôle doit s'appeler `<Préfixe application>-<Fonction>`. Le préfixe est le nom de l'application ou
 son code court déclaré dans le **dictionnaire de correspondance** ([`naming-convention.json`](naming-convention.json),
