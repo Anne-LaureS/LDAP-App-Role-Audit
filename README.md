@@ -363,7 +363,7 @@ et sous PowerShell 7** :
 
 | Fichier | Ce qui est vérifié |
 |---|---|
-| [`Rules.Tests.ps1`](tests/Rules.Tests.ps1) | Sur un jeu fictif : rattachement aux familles (mot-clé en début de mot, rôle de test prioritaire, CamelCase découpé, accents ignorés) ; convention de nommage (code court admis, mauvais préfixe avec nom attendu, rôle historique à fusionner, rôle de test, fonction hors liste, description absente, ordre du rapport) |
+| [`Rules.Tests.ps1`](tests/Rules.Tests.ps1) | Sur un jeu expérimental : rattachement aux familles (mot-clé en début de mot, rôle de test prioritaire, CamelCase découpé, accents ignorés) ; convention de nommage (code court admis, mauvais préfixe avec nom attendu, rôle historique à fusionner, rôle de test, fonction hors liste, description absente, ordre du rapport) |
 | [`Regression.Tests.ps1`](tests/Regression.Tests.ps1) | `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` rejoués à l'identique, octet pour octet, depuis l'audit publié du lab |
 | [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) de tous les scripts, zéro avertissement ; UTF-8 avec BOM |
 

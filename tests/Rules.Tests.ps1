@@ -1,4 +1,4 @@
-﻿# Règles du catalogue de rôles, sur un jeu fictif : rattachement aux familles (role-families.json) et
+﻿# Règles du catalogue de rôles, sur un jeu expérimental : rattachement aux familles (role-families.json) et
 # convention de nommage (naming-convention.json). Aucun annuaire nécessaire.
 
 BeforeAll {
