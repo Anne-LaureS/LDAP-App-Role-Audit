@@ -59,6 +59,39 @@ flowchart LR
   classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
 ```
 
+## 🗂️ Structure du repo
+
+```text
+LDAP-App-Role-Audit/
+├── .github/                                 # CI GitHub Actions (tests 5.1 et 7) (1 fichier)
+├── screenshots/                             # captures du lab (5 fichiers)
+├── tests/                                   # tests Pester
+│   ├── Quality.Tests.ps1                    # analyse statique de tous les scripts (PSScriptAnalyzer)
+│   ├── Regression.Tests.ps1                 # résultats publiés rejoués sur l'audit du lab
+│   └── Rules.Tests.ps1                      # familles de rôles et convention de nommage
+├── .gitignore                               # fichiers exclus du dépôt
+├── Audit_Applications_OU_ResolveNested.csv  # audit du lab : membres effectifs (groupes imbriqués résolus)
+├── Audit_Applications_OU.csv                # audit du lab : membres directs des applications
+├── Audit_Comptabilite.csv                   # audit d'une application (Comptabilité)
+├── Audit_CRM.csv                            # audit d'une application (CRM)
+├── Get-LdapAccountInventory.ps1             # inventaire des comptes désactivés
+├── Get-LdapAppRoleAudit.ps1                 # script principal : audit application / rôle / membres
+├── Get-RoleFamilyMapping.ps1                # rattache les rôles à leur famille
+├── Invoke-LabAudit.ps1                      # lance l'audit du lab en une commande
+├── LDAP_Applications_Roles_Audit.csv        # audit complet du lab (source des autres dépôts)
+├── LDAP-App-Role-Audit-ForumSys.csv         # résultat de la démo sur le LDAP public ForumSys
+├── LICENSE                                  # Licence MIT
+├── Naming_Convention_Report.csv             # rapport de conformité du nommage des rôles
+├── naming-convention.json                   # convention de nommage des rôles
+├── PSScriptAnalyzerSettings.psd1            # réglages de l'analyse statique
+├── README.md                                # ce document
+├── Role_Family_Mapping.csv                  # rôles rattachés à leur famille
+├── role-families.json                       # familles de rôles
+├── Test-ForumsysDemo.ps1                    # démo sur le serveur LDAP public
+├── Test-Lab.ps1                             # lance l'audit contre le lab Active Directory
+└── Test-RoleNamingConvention.ps1            # contrôle la convention <Préfixe>-<Fonction>
+```
+
 ## ⚙️ Ce que ça fait
 
 1. **Popup 1** : identifiant (DN) + mot de passe → authentification LDAP (LDAPS par défaut)
@@ -355,39 +388,6 @@ Export obtenu : [`LDAP-App-Role-Audit-ForumSys.csv`](LDAP-App-Role-Audit-ForumSy
   (voir `Get-MemberNames` dans le script).
 
 ---
-
-## 🗂️ Structure du repo
-
-```text
-LDAP-App-Role-Audit/
-├── .github/                                 # CI GitHub Actions (tests 5.1 et 7) (1 fichier)
-├── screenshots/                             # captures du lab (5 fichiers)
-├── tests/                                   # tests Pester
-│   ├── Quality.Tests.ps1                    # analyse statique de tous les scripts (PSScriptAnalyzer)
-│   ├── Regression.Tests.ps1                 # résultats publiés rejoués sur l'audit du lab
-│   └── Rules.Tests.ps1                      # familles de rôles et convention de nommage
-├── .gitignore                               # fichiers exclus du dépôt
-├── Audit_Applications_OU_ResolveNested.csv  # audit du lab : membres effectifs (groupes imbriqués résolus)
-├── Audit_Applications_OU.csv                # audit du lab : membres directs des applications
-├── Audit_Comptabilite.csv                   # audit d'une application (Comptabilité)
-├── Audit_CRM.csv                            # audit d'une application (CRM)
-├── Get-LdapAccountInventory.ps1             # inventaire des comptes désactivés
-├── Get-LdapAppRoleAudit.ps1                 # script principal : audit application / rôle / membres
-├── Get-RoleFamilyMapping.ps1                # rattache les rôles à leur famille
-├── Invoke-LabAudit.ps1                      # lance l'audit du lab en une commande
-├── LDAP_Applications_Roles_Audit.csv        # audit complet du lab (source des autres dépôts)
-├── LDAP-App-Role-Audit-ForumSys.csv         # résultat de la démo sur le LDAP public ForumSys
-├── LICENSE                                  # Licence MIT
-├── Naming_Convention_Report.csv             # rapport de conformité du nommage des rôles
-├── naming-convention.json                   # convention de nommage des rôles
-├── PSScriptAnalyzerSettings.psd1            # réglages de l'analyse statique
-├── README.md                                # ce document
-├── Role_Family_Mapping.csv                  # rôles rattachés à leur famille
-├── role-families.json                       # familles de rôles
-├── Test-ForumsysDemo.ps1                    # démo sur le serveur LDAP public
-├── Test-Lab.ps1                             # lance l'audit contre le lab Active Directory
-└── Test-RoleNamingConvention.ps1            # contrôle la convention <Préfixe>-<Fonction>
-```
 
 ## ✅ Tests
 
