@@ -169,11 +169,11 @@ Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 
 ### 📊 Résultats réels
 
-Les 21 applications du lab sont modélisées en OU avec groupes-rôles (la commande
+Les 22 applications du lab (21 au 19/12/2026, puis HealthSide créée le 20/12/2026) sont modélisées en OU avec groupes-rôles (la commande
 `-AppObjectClass "group"` ci-dessus reste utile pour un AD où une application n'a pas de
 sous-rôles, mais ce n'est plus le cas dans ce lab).
 
-Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 88 lignes (21 applications),
+Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 88 lignes (21 applications, export du 19/12/2026 : HealthSide n'y figure pas encore),
 même commande que `Test-Lab.ps1` ci-dessus avec `-OutputCsv "Audit_Applications_OU.csv"`.
 
 ### 🔗 Accès indirects : `-ResolveNested`
@@ -228,8 +228,8 @@ paramètre peut aussi être fourni seul pour ne supprimer que la popup correspon
 .\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -Credential (Get-Credential) -AppIds "CRM","Credit" -OutputCsv "Audit_exemple.csv"
 ```
 
-[`Invoke-LabAudit.ps1`](Invoke-LabAudit.ps1) enchaîne ainsi les 4 audits du lab (21 applications en
-membres directs, 21 applications avec `-ResolveNested`, puis les audits ciblés CRM et Comptabilite)
+[`Invoke-LabAudit.ps1`](Invoke-LabAudit.ps1) enchaîne ainsi les 4 audits du lab (toutes les applications en
+membres directs, toutes les applications avec `-ResolveNested`, puis les audits ciblés CRM et Comptabilite)
 en ne demandant les identifiants **qu'une seule fois** :
 
 ```powershell
