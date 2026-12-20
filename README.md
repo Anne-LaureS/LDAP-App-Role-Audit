@@ -173,7 +173,7 @@ Les 22 applications du lab (21 au 19/12/2026, puis HealthSide créée le 20/12/2
 `-AppObjectClass "group"` ci-dessus reste utile pour un AD où une application n'a pas de
 sous-rôles, mais ce n'est plus le cas dans ce lab).
 
-Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 88 lignes (21 applications, export du 19/12/2026 : HealthSide n'y figure pas encore),
+Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 92 lignes (22 applications, export du 20/12/2026, après la clôture de la campagne 2 du 19/12 : les accès révoqués n'y figurent plus),
 même commande que `Test-Lab.ps1` ci-dessus avec `-OutputCsv "Audit_Applications_OU.csv"`.
 
 ### 🔗 Accès indirects : `-ResolveNested`
@@ -281,14 +281,14 @@ et remonté pour qualification.
 .\Get-RoleFamilyMapping.ps1 -AuditCsv .\LDAP_Applications_Roles_Audit.csv
 ```
 
-Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 67 rôles sont classés :
+Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 70 rôles sont classés (au 20/12/2026, avec HealthSide ; la capture ci-dessous date de la photo à 67 rôles) :
 
 ![Rattachement des rôles du lab à une famille](screenshots/familles-de-roles.png)
 
 
 | Famille | Niveau de privilège | Rôles | Exemples |
 |---|---|---|---|
-| Administration | Élevé | 20 | `CoreBanking-Admin`, `Security-Admin` |
+| Administration | Élevé | 21 | `CoreBanking-Admin`, `Security-Admin` |
 | Exécution financière | Critique | 3 | `Paiements-Initiateur` (ordres de virement), `Tresorerie-FrontOffice`, `Tresorerie-BackOffice` |
 | Approbation / validation | Élevé | 7 | `Paiements-Validateur`, `Credit-Decisionnaire`, `IAM-ApprobateurAcces`, `ITSM-ApprobateurChangement` |
 | Attribution des accès | Élevé | 1 | `IAM-Provisioning` |
@@ -298,9 +298,10 @@ Sur le lab ([`Role_Family_Mapping.csv`](Role_Family_Mapping.csv)), les 67 rôles
 | Création / saisie | Standard | 6 | `Credit-Analyste` (instruction), `CoreBanking-Operateur`, `Achats-Manager` (engagement) |
 | Contrôle / surveillance | Standard | 2 | `SecOps-Analyste` (alertes), `Risques-Analyste` (limites) |
 | Pilotage métier | Standard | 2 | `CRM-Manager`, `Marketing-Owner` |
-| Consultation | Faible | 11 | `CoreBanking-Consultation`, `CRM-Lecture` |
+| Consultation | Faible | 12 | `CoreBanking-Consultation`, `CRM-Lecture` |
 | Usage courant | Faible | 11 | `ERP-Utilisateur`, `Dev-Standard` |
 | Test / technique | À qualifier | 1 | `PAM-Privileged-Test` |
+| Non classé | À qualifier | 1 | `HealthSide-Gestionnaire` (fonction « Gestionnaire » absente du dictionnaire de familles) |
 
 Ces familles sont celles qu'utilisent les archétypes SoD
 d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification) : une règle
@@ -322,9 +323,9 @@ descriptions manquantes, propose un nom conforme et calcule le **taux de conform
 .\Test-RoleNamingConvention.ps1 -AuditCsv .\LDAP_Applications_Roles_Audit.csv
 ```
 
-Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **59 rôles conformes sur
-67 (88,1 %)**. Les 6 rôles ajoutés pour les archétypes SoD respectent la convention (préfixe `IAM` déclaré
-pour `IAM-Portail`) ; les 8 écarts sont les mêmes qu'avant.
+Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **61 rôles conformes sur
+70 (87,1 %)**. Les 6 rôles ajoutés pour les archétypes SoD respectent la convention (préfixe `IAM` déclaré
+pour `IAM-Portail`) ; les 8 écarts précédents sont inchangés, et `HealthSide-Gestionnaire` (fonction « Gestionnaire » non reconnue) s'y ajoute : à nommer ou à classer à la prochaine campagne.
 
 ![Contrôle de la convention de nommage : écarts et noms suggérés](screenshots/convention-nommage.png)
 
