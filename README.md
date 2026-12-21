@@ -335,6 +335,8 @@ Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **
 70 (87,1 %)**. Les 6 rôles ajoutés pour les archétypes SoD respectent la convention (préfixe `IAM` déclaré
 pour `IAM-Portail`) ; les 8 écarts précédents sont inchangés et `HealthSide-Gestionnaire` (fonction « Gestionnaire » non reconnue) s'y ajoute : à nommer ou à classer à la prochaine campagne.
 
+Capture du 28/11/2026, à 67 rôles (59 conformes, 8 écarts) ; depuis, les 3 rôles de HealthSide portent le total à 70.
+
 ![Contrôle de la convention de nommage : écarts et noms suggérés](screenshots/convention-nommage.png)
 
 | Rôle | Écart | Suggestion |
