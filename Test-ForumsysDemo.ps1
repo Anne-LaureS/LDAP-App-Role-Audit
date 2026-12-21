@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
     Lance l'audit contre le serveur de démo public forumsys.com (lecture seule, schéma LDAP
-    standard groupOfUniqueNames/uniqueMember — valeurs par défaut du script, pas besoin de les
+    standard groupOfUniqueNames/uniqueMember : valeurs par défaut du script, pas besoin de les
     préciser). Pratique pour tester sans annuaire à disposition.
 
 .NOTES

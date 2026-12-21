@@ -6,7 +6,7 @@
 [![Licence MIT](https://img.shields.io/badge/Licence-MIT-0d1117?style=for-the-badge)](LICENSE)
 
 Script PowerShell interrogeant un annuaire LDAP pour produire un export CSV
-Application / Rôle / Description — utile pour un audit d'accès applicatifs (IAM/GRC) :
+Application / Rôle / Description : utile pour un audit d'accès applicatifs (IAM/GRC) :
 qui a accès à quoi, via quel rôle. Authentification et sélection des applications via
 2 popups Windows Forms (`System.Windows.Forms`).
 
@@ -14,15 +14,15 @@ Validé de bout en bout contre un vrai Active Directory sur un lab Windows Serve
 "Validation" plus bas) ; un serveur de démo public existe aussi si vous voulez juste l'essayer
 sans annuaire à disposition.
 
-Ce script produit la donnée source (qui a accès à quoi) ; la suite logique du pipeline —
-détection des conflits de séparation des tâches (SoD), rôles inutilisés, campagnes de
-recertification et révocations — est traitée dans
+Ce script produit la donnée source (qui a accès à quoi) ; la suite logique du pipeline
+(détection des conflits de séparation des tâches (SoD), rôles inutilisés, campagnes de
+recertification et révocations) est traitée dans
 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification), qui
 consomme justement ce format CSV Application/Rôle/Membres.
 
 Ce script audite en lecture seule les comptes/groupes déjà présents dans l'annuaire ; leur
 création, mise à jour et désactivation (Joiner/Mover/Leaver) sont traitées côté écriture par
-[IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle) — le counterpart "provisioning"
+[IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle) : le counterpart "provisioning"
 de cet outil d'audit.
 
 ## 🗺️ En un coup d'œil
@@ -102,12 +102,12 @@ LDAP-App-Role-Audit/
 3. Recherche des groupes ("applications") correspondant à ces identifiants
 4. Pour chaque application, recherche ses sous-groupes ("rôles")
 5. Export CSV trié : nom de l'application, sa description, chacun de ses rôles avec sa
-   description et son nombre de membres — une ligne `Role` vide = accès direct à l'application
+   description et son nombre de membres : une ligne `Role` vide = accès direct à l'application
    elle-même ; `Members` est extrait du DN de chaque membre (ex: `uid=curie,dc=...` → `curie`),
    pas de recherche LDAP supplémentaire par membre
 
 Schéma utilisé par défaut : `groupOfUniqueNames`/`uniqueMember` (RFC 2256, standard OpenLDAP),
-pas un schéma propriétaire — `-AppObjectClass`/`-RoleObjectClass`/`-MemberAttribute`/
+pas un schéma propriétaire : `-AppObjectClass`/`-RoleObjectClass`/`-MemberAttribute`/
 `-AppNameAttribute` permettent d'adapter aux classes et attributs réels de votre annuaire (voir
 Active Directory ci-dessous pour un exemple concret).
 
@@ -121,16 +121,16 @@ Les 2 popups s'ouvrent ensuite pour l'authentification et la sélection des appl
 
 ## 🧪 Validation : lab Active Directory (Windows Server 2022)
 
-Scénario principal de test de ce script — un vrai contrôleur de domaine (VM Windows Server 2022,
+Scénario principal de test de ce script : un vrai contrôleur de domaine (VM Windows Server 2022,
 `DC1`, domaine `society.local`, réseau isolé host-only/NAT, pas d'exposition externe), Le lab
 initial comptait 8 applications et 21 utilisateurs de test, avec des comptes cumulant plusieurs
-rôles/applications pour vérifier la détection des recoupements d'accès — le genre de
+rôles/applications pour vérifier la détection des recoupements d'accès : le genre de
 sur-privilège qu'un audit IAM doit faire remonter. Il a ensuite été **enrichi** (21 applications,
 plus de 90 personnes, comptes admin/service/dormants, groupes imbriqués) : voir
 [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle).
 
 AD utilise un schéma différent de `groupOfUniqueNames` : les groupes de sécurité portent leurs
-membres dans `member` (pas `uniqueMember`), et une OU n'a pas d'attribut `cn` (son nom est dans
+membres dans `member` (pas `uniqueMember`) et une OU n'a pas d'attribut `cn` (son nom est dans
 `ou`). Deux façons de modéliser une "application", selon comment elle est structurée dans votre
 AD :
 
@@ -141,7 +141,7 @@ AD :
 ```
 
 **Application = une OU contenant des groupes-rôles** (un groupe ne peut pas avoir d'objets
-enfants dans AD, seule une OU le peut — donc ce schéma s'impose dès qu'une application a des
+enfants dans AD, seule une OU le peut : donc ce schéma s'impose dès qu'une application a des
 sous-rôles à interroger) :
 ```powershell
 .\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -BaseDN "OU=Applications,DC=society,DC=local" `
@@ -149,7 +149,7 @@ sous-rôles à interroger) :
 ```
 
 Ce DC de lab n'ayant pas de certificat LDAPS configuré, le test réel a été fait avec
-`-Port 389 -UseTls:$false` — acceptable ici (réseau isolé, comptes de test jetables), mais à ne
+`-Port 389 -UseTls:$false` : acceptable ici (réseau isolé, comptes de test jetables), mais à ne
 jamais faire contre un annuaire de production (voir Sécurité ci-dessous).
 
 Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
@@ -164,8 +164,8 @@ Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 
 | Popup | Champ | Valeur |
 |---|---|---|
-| 1 — Login | Identifiant | `SOCIETY\Administrateur` |
-| 2 — Applications | (une par ligne) | `CRM`, `ERP`, `SIRH`, `Comptabilite`, `RH`, `Juridique`, `Marketing`, `Support-N3` (lab initial), puis `CoreBanking`, `Credit`, `KYC-LCBFT`, `Paiements-SEPA`, `Tresorerie-Marches`, `Risques`, `Monetique`, `Achats`, `ITSM`, `SecOps`, `DevOps`, `Helpdesk` (lab enrichi), puis `IAM-Portail` (archétypes SoD) |
+| 1 : Login | Identifiant | `SOCIETY\Administrateur` |
+| 2 : Applications | (une par ligne) | `CRM`, `ERP`, `SIRH`, `Comptabilite`, `RH`, `Juridique`, `Marketing`, `Support-N3` (lab initial), puis `CoreBanking`, `Credit`, `KYC-LCBFT`, `Paiements-SEPA`, `Tresorerie-Marches`, `Risques`, `Monetique`, `Achats`, `ITSM`, `SecOps`, `DevOps`, `Helpdesk` (lab enrichi), puis `IAM-Portail` (archétypes SoD) |
 
 ### 📊 Résultats réels
 
@@ -173,14 +173,14 @@ Les 22 applications du lab (21 au 19/12/2026, puis HealthSide créée le 20/12/2
 `-AppObjectClass "group"` ci-dessus reste utile pour un AD où une application n'a pas de
 sous-rôles, mais ce n'est plus le cas dans ce lab).
 
-Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv) — 92 lignes (22 applications, export du 20/12/2026, après la clôture de la campagne 2 du 19/12 : les accès révoqués n'y figurent plus),
+Voir détail : [`Audit_Applications_OU.csv`](Audit_Applications_OU.csv), 92 lignes (22 applications, export du 20/12/2026, après la clôture de la campagne 2 du 19/12 : les accès révoqués n'y figurent plus),
 même commande que `Test-Lab.ps1` ci-dessus avec `-OutputCsv "Audit_Applications_OU.csv"`.
 
 ### 🔗 Accès indirects : `-ResolveNested`
 
 Dans un annuaire d'entreprise, un accès passe souvent par un groupe imbriqué : la personne est dans
-un profil (`G-ROLE-CREDIT-ADMIN`), et le profil est membre du rôle (`Credit-Admin`). Par défaut, le
-script ne lit que les membres **directs** d'un rôle : le groupe apparaît alors sous son nom, et la
+un profil (`G-ROLE-CREDIT-ADMIN`) et le profil est membre du rôle (`Credit-Admin`). Par défaut, le
+script ne lit que les membres **directs** d'un rôle : le groupe apparaît alors sous son nom et la
 personne derrière reste invisible pour tout outil d'analyse en aval.
 
 Avec `-ResolveNested` (Active Directory uniquement), le script interroge le contrôleur de domaine
@@ -201,7 +201,7 @@ Résultat : [`Audit_Applications_OU_ResolveNested.csv`](Audit_Applications_OU_Re
 alimente [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification).
 
 Le script sert aussi à un audit ciblé sur une seule application (ex: un app owner qui veut
-juste la revue de la sienne, pas tout l'annuaire) — même commande, `-OutputCsv` différent et un
+juste la revue de la sienne, pas tout l'annuaire) : même commande, `-OutputCsv` différent et un
 seul nom saisi au popup 2 :
 
 ```powershell
@@ -216,7 +216,7 @@ Popup applications : `Comptabilite` → [`Audit_Comptabilite.csv`](Audit_Comptab
 
 `lrousseau` cumule 3 rôles admin/lecture sur 2 applications distinctes (CRM + SIRH), `jdupont`
 cumule Comptabilite-Admin et ERP-Utilisateur, `hlemoine` cumule Comptabilite-Standard et
-ERP-Admin — exactement le type de recoupement qu'un audit d'accès applicatif doit détecter.
+ERP-Admin : exactement le type de recoupement qu'un audit d'accès applicatif doit détecter.
 
 ### 🤖 Mode non interactif : `-Credential` et `-AppIds`
 
@@ -258,7 +258,7 @@ alimente la détection des comptes
 dormants, orphelins et leavers encore actifs dans
 [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification). Comme
 `Get-LdapAppRoleAudit.ps1`, il n'utilise que du LDAP (pas de module ActiveDirectory), accepte
-`-Credential`, et la pagination le rend utilisable au-delà de 1000 comptes.
+`-Credential` et la pagination le rend utilisable au-delà de 1000 comptes.
 
 ⚠️ `lastLogonTimestamp` est répliqué avec un décalage pouvant atteindre environ 14 jours : il ne
 convient qu'à des seuils de plusieurs dizaines de jours (30, 60, 90). Il est vide pour un compte qui ne
@@ -325,7 +325,7 @@ descriptions manquantes, propose un nom conforme et calcule le **taux de conform
 
 Sur le lab ([`Naming_Convention_Report.csv`](Naming_Convention_Report.csv)) : **61 rôles conformes sur
 70 (87,1 %)**. Les 6 rôles ajoutés pour les archétypes SoD respectent la convention (préfixe `IAM` déclaré
-pour `IAM-Portail`) ; les 8 écarts précédents sont inchangés, et `HealthSide-Gestionnaire` (fonction « Gestionnaire » non reconnue) s'y ajoute : à nommer ou à classer à la prochaine campagne.
+pour `IAM-Portail`) ; les 8 écarts précédents sont inchangés et `HealthSide-Gestionnaire` (fonction « Gestionnaire » non reconnue) s'y ajoute : à nommer ou à classer à la prochaine campagne.
 
 ![Contrôle de la convention de nommage : écarts et noms suggérés](screenshots/convention-nommage.png)
 
@@ -358,18 +358,18 @@ Pas d'AD/LDAP sous la main ? Le script fonctionne aussi contre le serveur de dé
 
 | Popup | Champ | Valeur |
 |---|---|---|
-| 1 — Login | Identifiant (DN) | `cn=read-only-admin,dc=example,dc=com` |
-| 1 — Login | Mot de passe | `password` |
-| 2 — Applications | (une par ligne) | `scientists`, `mathematicians`, `chemists` |
+| 1 : Login | Identifiant (DN) | `cn=read-only-admin,dc=example,dc=com` |
+| 1 : Login | Mot de passe | `password` |
+| 2 : Applications | (une par ligne) | `scientists`, `mathematicians`, `chemists` |
 
 Export obtenu : [`LDAP-App-Role-Audit-ForumSys.csv`](LDAP-App-Role-Audit-ForumSys.csv).
 
 ## 🔐 Sécurité
 
-- **LDAPS par défaut** (`-UseTls`, activé par défaut) — un bind simple non chiffré transmet
+- **LDAPS par défaut** (`-UseTls`, activé par défaut) : un bind simple non chiffré transmet
   l'identifiant et le mot de passe en clair sur le réseau, interceptable par quiconque peut
   observer le trafic. `-UseTls:$false` n'existe que pour tester contre le serveur de démo public
-  ci-dessus (son certificat LDAPS est invalide) — ne jamais désactiver TLS contre un annuaire de
+  ci-dessus (son certificat LDAPS est invalide) : ne jamais désactiver TLS contre un annuaire de
   production.
 - **Mot de passe saisi via un champ masqué** (`UseSystemPasswordChar`), jamais en argument de
   ligne de commande en clair.
@@ -379,12 +379,12 @@ Export obtenu : [`LDAP-App-Role-Audit-ForumSys.csv`](LDAP-App-Role-Audit-ForumSy
 - **Listes d'attributs LDAP à retourner** : typer le tableau explicitement
   (`[string[]]$attrs = @("cn", "description")`) avant de l'utiliser comme paramètre `params
   string[]` d'un constructeur .NET (ex: `SearchRequest`). Un littéral `@(...)` passé
-  directement en argument peut être silencieusement ignoré selon la plateforme — le filtre
+  directement en argument peut être silencieusement ignoré selon la plateforme : le filtre
   s'exécute sans erreur, mais aucun attribut n'est retourné.
 - **Valeurs d'attributs multi-valeurs comme `uniqueMember`** : `System.DirectoryServices.Protocols`
   peut les renvoyer en `byte[]` plutôt qu'en texte selon le serveur/schéma. Si le paramètre
   d'une fonction est typé `[string[]]`, PowerShell convertit alors chaque `byte[]` en sa
-  représentation décimale espacée (des chiffres) au lieu du texte attendu — sans erreur, juste
+  représentation décimale espacée (des chiffres) au lieu du texte attendu : sans erreur, juste
   un résultat silencieusement faux. Décoder explicitement en UTF-8 quand `$_ -is [byte[]]`
   (voir `Get-MemberNames` dans le script).
 
