@@ -148,11 +148,12 @@ sous-rôles à interroger) :
     -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member"
 ```
 
-Le test réel a été fait avec `-Port 389 -UseTls:$false`, quand le DC n'avait pas encore de certificat
-LDAPS : acceptable ici (réseau isolé, comptes de test jetables), mais à ne jamais faire contre un
-annuaire de production (voir Sécurité ci-dessous). Depuis, le DC a un certificat délivré par l'autorité
-du lab ([AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab), scénario 7) ;
-`Test-Lab.ps1` et `Invoke-LabAudit.ps1` utilisent encore le port 389.
+Les premiers tests réels ont été faits en LDAP non chiffré (`-Port 389 -UseTls:$false`), quand le DC n'avait pas
+encore de certificat. Depuis, le DC a un certificat délivré par l'autorité du lab
+([AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab), scénario 7) : les audits du lab
+(`Test-Lab.ps1`, `Invoke-LabAudit.ps1`, l'inventaire des comptes et le relevé mensuel d'IAM-Access-Recertification)
+passent en **LDAPS, port 636**, la valeur par défaut du script. Le poste qui lance l'audit doit faire confiance à
+l'autorité `society-DC1-CA`.
 
 Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 ```powershell
@@ -161,7 +162,7 @@ Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 
 équivalent à :
 ```powershell
-.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -OutputCsv "LDAP_Applications_Roles_Audit.csv"
+.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -OutputCsv "LDAP_Applications_Roles_Audit.csv"
 ```
 
 | Popup | Champ | Valeur |
@@ -190,7 +191,7 @@ avec la règle de correspondance `LDAP_MATCHING_RULE_IN_CHAIN` et liste les **pe
 réellement l'accès, en direct ou par imbrication :
 
 ```powershell
-.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -ResolveNested -OutputCsv "Audit_Applications_OU_ResolveNested.csv"
+.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -ResolveNested -OutputCsv "Audit_Applications_OU_ResolveNested.csv"
 ```
 
 | Rôle | Sans `-ResolveNested` | Avec `-ResolveNested` |
@@ -207,12 +208,12 @@ juste la revue de la sienne, pas tout l'annuaire) : même commande, `-OutputCsv`
 seul nom saisi au popup 2 :
 
 ```powershell
-.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -OutputCsv "Audit_CRM.csv"
+.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -OutputCsv "Audit_CRM.csv"
 ```
 Popup applications : `CRM` → [`Audit_CRM.csv`](Audit_CRM.csv)
 
 ```powershell
-.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -OutputCsv "Audit_Comptabilite.csv"
+.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -OutputCsv "Audit_Comptabilite.csv"
 ```
 Popup applications : `Comptabilite` → [`Audit_Comptabilite.csv`](Audit_Comptabilite.csv)
 
@@ -227,7 +228,7 @@ du bind) et `-AppIds` (liste des applications), le script n'affiche plus aucune 
 paramètre peut aussi être fourni seul pour ne supprimer que la popup correspondante :
 
 ```powershell
-.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -Port 389 -UseTls:$false -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -Credential (Get-Credential) -AppIds "CRM","Credit" -OutputCsv "Audit_exemple.csv"
+.\Get-LdapAppRoleAudit.ps1 -LdapServer "DC1.society.local" -BaseDN "OU=Applications,DC=society,DC=local" -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member" -Credential (Get-Credential) -AppIds "CRM","Credit" -OutputCsv "Audit_exemple.csv"
 ```
 
 [`Invoke-LabAudit.ps1`](Invoke-LabAudit.ps1) enchaîne ainsi les 4 audits du lab (toutes les applications en

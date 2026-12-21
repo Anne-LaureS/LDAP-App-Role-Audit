@@ -19,10 +19,10 @@
     Contrôleur de domaine. DC1.society.local par défaut.
 
 .PARAMETER Port
-    389 par défaut (lab sans LDAPS). Utiliser 636 avec -UseTls contre un annuaire réel.
+    636 (LDAPS) par défaut.
 
 .PARAMETER UseTls
-    Utilise LDAPS. À activer contre tout annuaire de production.
+    Utilise LDAPS (activé par défaut). Ne le désactiver que contre un serveur de test qui ne le supporte pas.
 
 .PARAMETER BaseDN
     Racine de la recherche. DC=society,DC=local par défaut.
@@ -40,8 +40,8 @@
 [CmdletBinding()]
 param(
     [string]$LdapServer = "DC1.society.local",
-    [int]$Port = 389,
-    [switch]$UseTls,
+    [int]$Port = 636,
+    [bool]$UseTls = $true,
     [string]$BaseDN = "DC=society,DC=local",
     [System.Management.Automation.PSCredential]$Credential,
     [string]$OutputCsv = (Join-Path $PSScriptRoot "Accounts_Inventory.csv")

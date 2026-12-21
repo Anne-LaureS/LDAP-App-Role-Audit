@@ -14,8 +14,8 @@
       Audit_CRM.csv, Audit_Comptabilite.csv      audits ciblés sur une application
       LDAP_Applications_Roles_Audit.csv          copie du premier (nom historique du repo)
 
-    Ce DC de lab n'a pas de certificat LDAPS (-Port 389 -UseTls:$false) : ne jamais faire cela
-    contre un annuaire de production (voir README, section Sécurité).
+    Connexion chiffrée LDAPS (port 636) : le DC a un certificat délivré par l'autorité du lab
+    (society-DC1-CA), reconnue par le poste qui lance l'audit.
 
 .PARAMETER Credential
     Identifiants du bind (SOCIETY\Administrateur). Demandés une seule fois si omis.
@@ -55,8 +55,8 @@ if (-not $Credential) {
 $audit = Join-Path $PSScriptRoot "Get-LdapAppRoleAudit.ps1"
 $common = @{
     LdapServer       = $LdapServer
-    Port             = 389
-    UseTls           = $false
+    Port             = 636
+    UseTls           = $true
     BaseDN           = "OU=Applications,DC=society,DC=local"
     AppObjectClass   = "organizationalUnit"
     AppNameAttribute = "ou"
