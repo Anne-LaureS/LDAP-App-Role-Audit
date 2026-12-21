@@ -7,7 +7,7 @@
     Popup 1 (identifiant) : SOCIETY\Administrateur
     Popup 2 (applications) : CRM / ERP / SIRH / Comptabilite / RH / Juridique / Marketing / Support-N3
 
-    Ce DC de lab n'a pas de certificat LDAPS configuré, d'où -Port 389 -UseTls:$false — ne jamais
+    Ce DC de lab n'a pas de certificat LDAPS configuré, d'où -Port 389 -UseTls:$false : ne jamais
     faire ça contre un annuaire de production (voir README, section Sécurité).
 #>
 

@@ -13,10 +13,10 @@
     exporte le tout en CSV.
 
     Schéma utilisé ici : objectClass standard `groupOfUniqueNames` (RFC 2256), pas un schéma
-    propriétaire — à adapter aux object classes/attributs réels de votre annuaire (ex:
+    propriétaire : à adapter aux object classes/attributs réels de votre annuaire (ex:
     remplacer -AppObjectClass par la classe applicative de votre organisation).
 
-    Popups System.Windows.Forms — PowerShell 5.1 ou 7+.
+    Popups System.Windows.Forms : PowerShell 5.1 ou 7+.
 
 .PARAMETER LdapServer
     Nom d'hôte du serveur LDAP.
@@ -37,18 +37,18 @@
     -Credential, l'audit devient entièrement non interactif.
 
 .PARAMETER Port
-    Port LDAP. 636 (LDAPS) par défaut — voir la note sécurité ci-dessous.
+    Port LDAP. 636 (LDAPS) par défaut : voir la note sécurité ci-dessous.
 
 .PARAMETER UseTls
     Utilise LDAPS (chiffré). Désactiver uniquement contre un serveur de test qui ne le supporte
-    pas (voir note sécurité) — ne jamais désactiver contre un annuaire de production.
+    pas (voir note sécurité) : ne jamais désactiver contre un annuaire de production.
 
 .PARAMETER BaseDN
     Base DN sous laquelle chercher les applications.
 
 .PARAMETER AppObjectClass
     objectClass identifiant une "application" dans votre annuaire. `groupOfUniqueNames` par
-    défaut (générique) — à remplacer par la classe propre à votre organisation le cas échéant.
+    défaut (générique) : à remplacer par la classe propre à votre organisation le cas échéant.
     Contre Active Directory, une "application" modélisée en OU (rôles = groupes à l'intérieur)
     utilise `organizationalUnit`.
 
@@ -63,7 +63,7 @@
     est `organizationalUnit` : une OU n'a pas d'attribut `cn`, son nom est porté par `ou`.
 
 .EXAMPLE
-    # Démo contre le serveur de test public ldap.forumsys.com (lecture seule) — voir
+    # Démo contre le serveur de test public ldap.forumsys.com (lecture seule) : voir
     # "NOTE SÉCURITÉ" plus bas pour -UseTls:$false. Dans le popup login, saisir :
     #   Identifiant : cn=read-only-admin,dc=example,dc=com
     #   Mot de passe : password
@@ -81,16 +81,16 @@
         -AppObjectClass "organizationalUnit" -AppNameAttribute "ou" -RoleObjectClass "group" -MemberAttribute "member"
 
 .NOTES
-    NOTE SÉCURITÉ — pourquoi LDAPS par défaut :
+    NOTE SÉCURITÉ : pourquoi LDAPS par défaut :
     L'identifiant saisi au popup 1 détermine le mode d'authentification (voir plus bas) : au
     format "DOMAINE\utilisateur", Negotiate (NTLM/Kerberos) protège le mot de passe par
-    challenge-response même sans TLS ; au format DN/UPN, bind simple (Basic) — le mot de passe
+    challenge-response même sans TLS ; au format DN/UPN, bind simple (Basic) : le mot de passe
     part alors en clair sur le réseau sans TLS, interceptable par quiconque peut sniffer le
     trafic (switch compromis, ARP spoofing, proxy intermédiaire). Dans tous les cas, sans TLS le
-    reste de la session (requêtes, résultats — ici des données d'accès applicatifs) circule aussi
+    reste de la session (requêtes, résultats : ici des données d'accès applicatifs) circule aussi
     en clair. LDAPS (636) ou StartTLS chiffrent toute la session. Ce script utilise LDAPS par
     défaut ; -UseTls:$false n'existe que pour tester contre le serveur de démo public
-    ldap.forumsys.com (son certificat LDAPS est invalide) — ne jamais désactiver TLS contre un
+    ldap.forumsys.com (son certificat LDAPS est invalide) : ne jamais désactiver TLS contre un
     annuaire de production.
 #>
 
@@ -127,13 +127,13 @@ Add-Type -AssemblyName System.Drawing
 function Get-MemberNames {
     # uniqueMember renvoie des DN complets (ex: "uid=curie,dc=example,dc=com"), pas des noms
     # lisibles. On extrait la valeur du premier RDN (avant la 1ère virgule, après le "=")
-    # plutôt que de faire une recherche LDAP supplémentaire par membre — plus rapide, suffisant
+    # plutôt que de faire une recherche LDAP supplémentaire par membre : plus rapide, suffisant
     # pour identifier qui est qui dans le CSV.
     #
     # Pas de type [string[]] sur le paramètre : System.DirectoryServices.Protocols renvoie
     # certains attributs (dont uniqueMember, selon le serveur) en byte[] plutôt qu'en string.
     # Si on force [string[]], PowerShell convertit chaque byte[] en sa représentation décimale
-    # espacée ("117 105 100 61...") au lieu du texte — d'où des chiffres au lieu des lettres
+    # espacée ("117 105 100 61...") au lieu du texte : d'où des chiffres au lieu des lettres
     # dans le CSV. On détecte et décode explicitement le byte[] en UTF-8 à la place.
     param($MemberDNs)
 
@@ -168,7 +168,7 @@ function Get-EffectiveMemberNames {
 }
 
 ###############################################################
-# POPUP 1 — LOGIN
+# POPUP 1 : LOGIN
 ###############################################################
 
 if ($Credential) {
@@ -177,7 +177,7 @@ if ($Credential) {
 }
 else {
     $loginForm = New-Object System.Windows.Forms.Form
-    $loginForm.Text = "LDAP App/Role Audit — Authentification"
+    $loginForm.Text = "LDAP App/Role Audit : Authentification"
     $loginForm.Size = New-Object System.Drawing.Size(420, 200)
     $loginForm.StartPosition = "CenterScreen"
 
@@ -232,7 +232,7 @@ else {
 }
 
 ###############################################################
-# POPUP 2 — SÉLECTION DES APPLICATIONS
+# POPUP 2 : SÉLECTION DES APPLICATIONS
 ###############################################################
 
 if ($AppIds -and $AppIds.Count -gt 0) {
@@ -240,7 +240,7 @@ if ($AppIds -and $AppIds.Count -gt 0) {
 }
 else {
     $appForm = New-Object System.Windows.Forms.Form
-    $appForm.Text = "LDAP App/Role Audit — Applications à interroger"
+    $appForm.Text = "LDAP App/Role Audit : Applications à interroger"
     $appForm.Size = New-Object System.Drawing.Size(500, 350)
     $appForm.StartPosition = "CenterScreen"
 
@@ -308,7 +308,7 @@ if ($UseTls) {
 
 try {
     # Passer $ldapCredential explicitement à Bind() plutôt que de compter uniquement sur la
-    # propriété .Credential — sur l'implémentation .NET/Linux (native OpenLDAP), Bind() sans
+    # propriété .Credential : sur l'implémentation .NET/Linux (native OpenLDAP), Bind() sans
     # argument ne reprend pas toujours fiablement le credential déjà assigné. Gardé ici même si
     # ce script cible Windows, pour rester cohérent avec la version testée du code.
     $ldapConnection.Bind($ldapCredential)
@@ -366,10 +366,10 @@ foreach ($appEntry in $searchResponse.Entries) {
     $roleSearchResponse = $ldapConnection.SendRequest($roleSearchRequest)
     Write-Host "   Rôles trouvés : $($roleSearchResponse.Entries.Count)"
 
-    # Toujours une ligne pour l'appartenance DIRECTE à l'application elle-même (Role vide) —
+    # Toujours une ligne pour l'appartenance DIRECTE à l'application elle-même (Role vide) :
     # même quand l'application a aussi des rôles. Sans ça, les membres directs d'une
     # application qui a par ailleurs des sous-rôles étaient silencieusement absents du CSV
-    # (vérifié : "Scientists" a 4 membres directs en plus du rôle "Italians" — un rôle en
+    # (vérifié : "Scientists" a 4 membres directs en plus du rôle "Italians", un rôle en
     # moins n'était pas grave, mais des accès en moins sur un outil d'audit, si).
     [void]$resultArray.Add([PSCustomObject]@{
         Application     = $appName
