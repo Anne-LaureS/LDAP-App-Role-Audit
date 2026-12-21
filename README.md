@@ -64,7 +64,7 @@ flowchart LR
 ```text
 LDAP-App-Role-Audit/
 ├── .github/                                 # CI GitHub Actions (tests 5.1 et 7) (1 fichier)
-├── screenshots/                             # captures du lab (5 fichiers)
+├── screenshots/                             # captures du lab (6 fichiers)
 ├── tests/                                   # tests Pester
 │   ├── Quality.Tests.ps1                    # analyse statique de tous les scripts (PSScriptAnalyzer)
 │   ├── Regression.Tests.ps1                 # résultats publiés rejoués sur l'audit du lab
@@ -154,6 +154,11 @@ encore de certificat. Depuis, le DC a un certificat délivré par l'autorité du
 (`Test-Lab.ps1`, `Invoke-LabAudit.ps1`, l'inventaire des comptes et le relevé mensuel d'IAM-Access-Recertification)
 passent en **LDAPS, port 636**, la valeur par défaut du script. Le poste qui lance l'audit doit faire confiance à
 l'autorité `society-DC1-CA`.
+
+Vérifié le 21/12/2026 avec l'inventaire des comptes : connexion chiffrée au port 636, 108 comptes exportés (chemin du
+fichier masqué).
+
+![Inventaire des comptes en LDAPS : connecté à DC1.society.local:636, TLS actif, 108 comptes](screenshots/ldaps-inventaire-comptes.png)
 
 Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 ```powershell
