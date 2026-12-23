@@ -64,7 +64,7 @@ flowchart LR
 ```text
 LDAP-App-Role-Audit/
 ├── .github/                                 # CI GitHub Actions (tests 5.1 et 7) (1 fichier)
-├── screenshots/                             # captures du lab (6 fichiers)
+├── screenshots/                             # captures du lab (5 fichiers)
 ├── tests/                                   # tests Pester
 │   ├── Quality.Tests.ps1                    # analyse statique de tous les scripts (PSScriptAnalyzer)
 │   ├── Regression.Tests.ps1                 # résultats publiés rejoués sur l'audit du lab
@@ -155,10 +155,8 @@ encore de certificat. Depuis, le DC a un certificat délivré par l'autorité du
 passent en **LDAPS, port 636**, la valeur par défaut du script. Le poste qui lance l'audit doit faire confiance à
 l'autorité `society-DC1-CA`.
 
-Vérifié le 21/12/2026 avec l'inventaire des comptes : connexion chiffrée au port 636, 108 comptes exportés (chemin du
-fichier masqué).
-
-![Inventaire des comptes en LDAPS : connecté à DC1.society.local:636, TLS actif, 108 comptes](screenshots/ldaps-inventaire-comptes.png)
+Vérifié le 21/12/2026 avec les 4 audits du lab et l'inventaire des comptes : connexion chiffrée au port 636 (captures
+plus bas).
 
 Commande complète reprise dans [`Test-Lab.ps1`](Test-Lab.ps1) :
 ```powershell
@@ -244,7 +242,7 @@ en ne demandant les identifiants **qu'une seule fois** :
 .\Invoke-LabAudit.ps1
 ```
 
-![Invoke-LabAudit.ps1 : les 4 audits enchaînés, identifiants saisis une seule fois](screenshots/invoke-lab-audit.png)
+![Invoke-LabAudit.ps1 en LDAPS (port 636) : fin du quatrième audit, les 4 audits terminés](screenshots/invoke-lab-audit.png)
 
 ### 📇 Inventaire des comptes : `Get-LdapAccountInventory.ps1`
 
@@ -258,7 +256,7 @@ dernier changement de mot de passe, OU, description, département et nombre de g
 .\Get-LdapAccountInventory.ps1
 ```
 
-![Inventaire des comptes : 101 comptes exportés](screenshots/inventory-comptes.png)
+![Inventaire des comptes en LDAPS (port 636) : 108 comptes exportés](screenshots/inventory-comptes.png)
 
 Le résultat, `Accounts_Inventory.csv` (non publié : il contient des identifiants réels ; un exemple
 anonymisé est dans [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/sample-data/Accounts_Inventory.csv)),
